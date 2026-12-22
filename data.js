@@ -65,6 +65,14 @@ const ROOMS = [
     "h": 1352
    },
    {
+    "id": "departures-v6",
+    "t": "Walking to the gate, 18:56",
+    "d": "2024-09-17 18:56",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/departures-v6.mp4?v=bec753b946"
+   },
+   {
     "id": "departures-01-45",
     "t": "The map on the seat",
     "d": "2024-09-17 21:51",
@@ -77,6 +85,14 @@ const ROOMS = [
     "d": "2024-09-17 22:07",
     "w": 1800,
     "h": 1352
+   },
+   {
+    "id": "departures-v23",
+    "t": "Istanbul, coming in",
+    "d": "2024-09-18 05:38",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/departures-v23.mp4?v=22457c4414"
    },
    {
     "id": "departures-02-0",
@@ -100,7 +116,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "9cb753ac30"
+  "v": "14125bcefc"
  },
  {
   "id": "september",
@@ -132,6 +148,14 @@ const ROOMS = [
     "w": 1800,
     "h": 1800,
     "big": 1
+   },
+   {
+    "id": "september-v39",
+    "t": "Dancing by the river",
+    "d": "2024-09-20 17:33",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/september-v39.mp4?v=54cca8dc62"
    },
    {
     "id": "september-02-10",
@@ -197,6 +221,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "september-v49",
+    "t": "The sun, still going",
+    "d": "2024-09-26 19:12",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/september-v49.mp4?v=17bfb1a69f"
+   },
+   {
     "id": "september-02-29",
     "t": "Sunset over the Douro",
     "d": "2024-09-26 19:14",
@@ -254,7 +286,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "2f56ce991f"
+  "v": "f977b521e8"
  },
  {
   "id": "bridge",
@@ -376,6 +408,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "october-v99",
+    "t": "The metro comes in",
+    "d": "2024-10-12 17:36",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/october-v99.mp4?v=c9e39d467f"
+   },
+   {
     "id": "october-03-19",
     "t": "Orchestra, Casa da Música",
     "d": "2024-10-12 17:57",
@@ -440,6 +480,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "october-v129",
+    "t": "Leaves, going over",
+    "d": "2024-10-21 16:15",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/october-v129.mp4?v=4e25e6e579"
+   },
+   {
     "id": "october-03-37",
     "t": "The road, 18:09",
     "d": "2024-10-22 18:09",
@@ -459,6 +507,14 @@ const ROOMS = [
     "d": "2024-10-27 15:50",
     "w": 1800,
     "h": 1201
+   },
+   {
+    "id": "october-v169",
+    "t": "Last of the sun, 17:35",
+    "d": "2024-10-27 17:35",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/october-v169.mp4?v=bd1f0ed383"
    },
    {
     "id": "october-03-43",
@@ -483,7 +539,7 @@ const ROOMS = [
     "h": 1201
    }
   ],
-  "v": "fde07dea12"
+  "v": "8914ab5989"
  },
  {
   "id": "shelves",
@@ -675,6 +731,14 @@ const ROOMS = [
     "h": 1201
    },
    {
+    "id": "november-v216",
+    "t": "The metro, from above",
+    "d": "2024-11-08 15:38",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/november-v216.mp4?v=5548f458d5"
+   },
+   {
     "id": "november-04-28",
     "t": "Two of these are real",
     "d": "2024-11-08 16:07",
@@ -733,7 +797,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "4304aeeced"
+  "v": "f250db4478"
  },
  {
   "id": "nusantara",
@@ -758,6 +822,14 @@ const ROOMS = [
     "w": 1201,
     "h": 1800,
     "big": 1
+   },
+   {
+    "id": "nusantara-v194",
+    "t": "The table, before the guests",
+    "d": "2024-11-06 10:04",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/nusantara-v194.mp4?v=4c3e78e34d"
    },
    {
     "id": "nusantara-04-18",
@@ -858,7 +930,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "8f94a210b9"
+  "v": "8443b9d929"
  },
  {
   "id": "lisbon",
@@ -955,6 +1027,14 @@ const ROOMS = [
     "h": 1201
    },
    {
+    "id": "lisbon-v225",
+    "t": "Gulls at the two columns",
+    "d": "2024-11-10 12:49",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/lisbon-v225.mp4?v=b23d238ccd"
+   },
+   {
     "id": "lisbon-05-22",
     "t": "Everyone with a phone out",
     "d": "2024-11-10 12:52",
@@ -1033,7 +1113,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "2397d6d0b7"
+  "v": "3495b9ced5"
  },
  {
   "id": "barcelona",
@@ -1064,6 +1144,14 @@ const ROOMS = [
     "d": "2024-11-14 12:51",
     "w": 1800,
     "h": 1201
+   },
+   {
+    "id": "barcelona-v242",
+    "t": "Zooming in",
+    "d": "2024-11-14 13:27",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/barcelona-v242.mp4?v=0637c60234"
    },
    {
     "id": "barcelona-06-15",
@@ -1146,6 +1234,14 @@ const ROOMS = [
     "big": 1
    },
    {
+    "id": "barcelona-v246",
+    "t": "Escalator, no one on it",
+    "d": "2024-11-15 23:15",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/barcelona-v246.mp4?v=7ef7870805"
+   },
+   {
     "id": "barcelona-06-39",
     "t": "The art museum, 23:25",
     "d": "2024-11-15 23:25",
@@ -1174,7 +1270,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "e393dc323e"
+  "v": "458f964647"
  },
  {
   "id": "italy",
@@ -1243,6 +1339,14 @@ const ROOMS = [
     "h": 1201
    },
    {
+    "id": "italy-v259",
+    "t": "The square, left to right",
+    "d": "2024-11-17 09:36",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/italy-v259.mp4?v=273b62f700"
+   },
+   {
     "id": "italy-07-10",
     "t": "St Peter's",
     "d": "2024-11-17 09:40",
@@ -1276,6 +1380,14 @@ const ROOMS = [
     "d": "2024-11-17 10:07",
     "w": 1012,
     "h": 1800
+   },
+   {
+    "id": "italy-v256",
+    "t": "Inside, 10:09",
+    "d": "2024-11-17 10:09",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/italy-v256.mp4?v=3f9f186c44"
    },
    {
     "id": "italy-07-17",
@@ -1343,7 +1455,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "25eadc8f78"
+  "v": "581280dda2"
  },
  {
   "id": "food",
@@ -1352,7 +1464,7 @@ const ROOMS = [
   "dates": "17 September 2024 to 17 February 2025",
   "paint": "plaster",
   "kind": "wall",
-  "text": "Ten meals, from a tray on a plane to a rooster plate in Jakarta. Two of them are ice cream.",
+  "text": "Ten meals and one microwave, from a tray on a plane to a rooster plate in Jakarta. Two of the meals are ice cream.",
   "photos": [
    {
     "id": "food-01-42",
@@ -1360,6 +1472,14 @@ const ROOMS = [
     "d": "2024-09-17 20:00",
     "w": 1800,
     "h": 1352
+   },
+   {
+    "id": "food-v106",
+    "t": "Dinner, going round",
+    "d": "2024-10-14 19:37",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/food-v106.mp4?v=9373f74037"
    },
    {
     "id": "food-04-11",
@@ -1426,7 +1546,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "aee84ea419"
+  "v": "9f5c063f7c"
  },
  {
   "id": "aveiro",
@@ -1472,6 +1592,14 @@ const ROOMS = [
     "d": "2024-12-14 13:51",
     "w": 1800,
     "h": 1201
+   },
+   {
+    "id": "aveiro-v310",
+    "t": "Waves, nobody watching",
+    "d": "2024-12-14 13:51",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/aveiro-v310.mp4?v=2ab0ce65cf"
    },
    {
     "id": "aveiro-09-9",
@@ -1538,6 +1666,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "aveiro-v308",
+    "t": "The saxophones, moving",
+    "d": "2024-12-14 18:25",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/aveiro-v308.mp4?v=80cf1890bf"
+   },
+   {
     "id": "december-09-24",
     "t": "Aveiro, spelled out",
     "d": "2024-12-14 18:34",
@@ -1552,7 +1688,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "924ed56d3f"
+  "v": "3cf8ba321c"
  },
  {
   "id": "december",
@@ -1599,11 +1735,27 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "december-v289",
+    "t": "A windy flag",
+    "d": "2024-12-08 11:43",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/december-v289.mp4?v=0bce61e377"
+   },
+   {
     "id": "december-08-40",
     "t": "Four days before Christmas",
     "d": "2024-12-21 21:39",
     "w": 1355,
     "h": 1800
+   },
+   {
+    "id": "december-v344",
+    "t": "The metro, Christmas morning",
+    "d": "2024-12-25 09:22",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/december-v344.mp4?v=976b0e7b3e"
    },
    {
     "id": "december-08-44",
@@ -1632,6 +1784,14 @@ const ROOMS = [
     "d": "2024-12-28 16:58",
     "w": 1012,
     "h": 1800
+   },
+   {
+    "id": "december-v371",
+    "t": "Sunset, from the boat",
+    "d": "2024-12-28 17:01",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/december-v371.mp4?v=3453c99a9f"
    },
    {
     "id": "december-10-2",
@@ -1699,6 +1859,14 @@ const ROOMS = [
     "big": 1
    },
    {
+    "id": "december-v394",
+    "t": "00:07",
+    "d": "2025-01-01 00:07",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/december-v394.mp4?v=05a37c6e3f"
+   },
+   {
     "id": "december-11-19",
     "t": "Ten past midnight",
     "d": "2025-01-01 00:10",
@@ -1706,7 +1874,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "c3ce38826a"
+  "v": "24fe6b1496"
  },
  {
   "id": "shoes",
@@ -1850,6 +2018,14 @@ const ROOMS = [
     "big": 1
    },
    {
+    "id": "january-v405",
+    "t": "Lamp in the fog",
+    "d": "2025-01-11 17:47",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/january-v405.mp4?v=51ed88ff01"
+   },
+   {
     "id": "january-12-15",
     "t": "Narrow street",
     "d": "2025-01-12 15:16",
@@ -1883,6 +2059,14 @@ const ROOMS = [
     "d": "2025-01-14 16:11",
     "w": 1800,
     "h": 1201
+   },
+   {
+    "id": "january-v414",
+    "t": "Red sky, Matosinhos",
+    "d": "2025-01-14 17:44",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/january-v414.mp4?v=af90961c0d"
    },
    {
     "id": "january-12-24",
@@ -1941,7 +2125,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "8bb7b68ffa"
+  "v": "3be9e863b2"
  },
  {
   "id": "lectures",
@@ -1958,6 +2142,14 @@ const ROOMS = [
     "d": "2024-10-08 16:41",
     "w": 1800,
     "h": 1800
+   },
+   {
+    "id": "lectures-v107",
+    "t": "A board that blinks",
+    "d": "2024-10-18 09:53",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/lectures-v107.mp4?v=03e611dc32"
    },
    {
     "id": "lectures-03-36",
@@ -2031,7 +2223,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "764b0dc287"
+  "v": "e2b635c4a7"
  },
  {
   "id": "switzerland",
@@ -2092,6 +2284,22 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "switzerland-v456",
+    "t": "Waiting for the train to pass",
+    "d": "2025-02-02 10:48",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/switzerland-v456.mp4?v=8f36f1035f"
+   },
+   {
+    "id": "switzerland-v465",
+    "t": "Snow, from the train",
+    "d": "2025-02-02 11:23",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/switzerland-v465.mp4?v=c9bf12d7c9"
+   },
+   {
     "id": "switzerland-13-23",
     "t": "From the train",
     "d": "2025-02-02 11:40",
@@ -2104,6 +2312,14 @@ const ROOMS = [
     "d": "2025-02-02 11:44",
     "w": 1800,
     "h": 1013
+   },
+   {
+    "id": "switzerland-v502",
+    "t": "Someone up there",
+    "d": "2025-02-02 12:09",
+    "w": 1280,
+    "h": 720,
+    "video": "videos/switzerland-v502.mp4?v=844c3579c8"
    },
    {
     "id": "switzerland-13-25",
@@ -2178,7 +2394,7 @@ const ROOMS = [
     "big": 1
    }
   ],
-  "v": "75492704f0"
+  "v": "db91239731"
  },
  {
   "id": "cats",
@@ -2232,11 +2448,27 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "cats-v474",
+    "t": "Good cat",
+    "d": "2025-02-02 13:55",
+    "w": 720,
+    "h": 960,
+    "video": "videos/cats-v474.mp4?v=3943c0ffbd"
+   },
+   {
     "id": "cats-13-29",
     "t": "Snow patrol",
     "d": "2025-02-02 13:56",
     "w": 1355,
     "h": 1800
+   },
+   {
+    "id": "cats-v476",
+    "t": "On guard",
+    "d": "2025-02-02 13:56",
+    "w": 720,
+    "h": 960,
+    "video": "videos/cats-v476.mp4?v=1ab83dff05"
    },
    {
     "id": "cats-13-31",
@@ -2246,7 +2478,7 @@ const ROOMS = [
     "h": 1013
    }
   ],
-  "v": "27f91cff12"
+  "v": "3a8de3662c"
  },
  {
   "id": "farewell",
@@ -2315,6 +2547,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "farewell-v522",
+    "t": "Roofs, one more time",
+    "d": "2025-02-12 14:23",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/farewell-v522.mp4?v=cbd9433ef5"
+   },
+   {
     "id": "farewell-14-32",
     "t": "Downhill",
     "d": "2025-02-12 14:29",
@@ -2357,6 +2597,14 @@ const ROOMS = [
     "h": 1800
    },
    {
+    "id": "farewell-v538",
+    "t": "Leaving the ground",
+    "d": "2025-02-15 11:48",
+    "w": 720,
+    "h": 1280,
+    "video": "videos/farewell-v538.mp4?v=21b22c1d4a"
+   },
+   {
     "id": "farewell-14-47",
     "t": "Amsterdam, between flights",
     "d": "2025-02-15 17:44",
@@ -2364,7 +2612,7 @@ const ROOMS = [
     "h": 1800
    }
   ],
-  "v": "6dba97c63b"
+  "v": "48699d8ee3"
  },
  {
   "id": "home",

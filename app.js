@@ -50,12 +50,36 @@ function work(p, h) {
   b.style.setProperty('--r', (p.w / p.h).toFixed(4));
   b.dataset.id = p.id;
   b.append(el('span', { className: 'frame' }, photo(p)), el('span', { className: 'tag' }));
+  if (p.video) $('.frame', b).append(clip(p));
   tag(b, p);
   return b;
 }
+// Videos hang like photos and play, without sound, while they are in sight.
+let clipsOn = store.read().clips ?? !calm.matches;
+const inSight = new Set();
+const wallClips = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) inSight.add(target); else inSight.delete(target);
+    playOrPause(target);
+  }
+}, { threshold: .3 });
+function playOrPause(v) {
+  if (!inSight.has(v) || !clipsOn || $('dialog[open]')) { v.pause(); return; }
+  if (!v.src) v.src = v.dataset.clip;
+  v.play().catch(() => {}); // the still stays up if the browser refuses
+}
+const refreshClips = () => inSight.forEach(playOrPause);
+function clip(p) {
+  const v = el('video', { muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1 });
+  v.setAttribute('aria-hidden', 'true');
+  v.dataset.clip = p.video;
+  v.addEventListener('playing', () => v.classList.add('on'));
+  wallClips.observe(v);
+  return v;
+}
 function tag(b, p) {
   const t = $('.tag', b);
-  t.replaceChildren(p.t, el('time', { textContent: short(p.d) }));
+  t.replaceChildren(p.t, el('time', { textContent: short(p.d) + (p.video ? ', video' : '') }));
   if (notes[p.id]) t.append(el('span', { className: 'mine', textContent: notes[p.id] }));
 }
 
@@ -64,7 +88,7 @@ function hangWall(wall, photos) {
   let low = true;
   for (let i = 0; i < photos.length; i++) {
     const p = photos[i], q = photos[i + 1];
-    const wide = x => x && !x.big && x.w / x.h > 1.2;
+    const wide = x => x && !x.big && !x.video && x.w / x.h > 1.2;
     const hang = el('div', { className: 'hang' });
     if (wide(p) && wide(q)) { hang.append(work(p, 25), work(q, 25)); i++; }
     else if (p.big || p.w > p.h * 1.05) hang.append(work(p, p.big ? 60 : 40));
@@ -120,10 +144,10 @@ function hangLast() {
   const save = el('button', { textContent: 'Copy my labels', onclick: copyLabels, disabled: !n });
   lastWall.replaceChildren(
     el('div', { className: 'intro' }, el('h2', { textContent: 'The last photo' }),
-      el('p', { className: 'text', textContent: 'One picture for the whole semester. Open any photo in the museum and choose “Hang this in the last room” to replace it.' })),
+      el('p', { className: 'text', textContent: 'One picture for the whole semester. Open any photo or video in the museum and choose “Hang this in the last room” to replace it.' })),
     el('div', { className: 'hang' }, work(byId[lastId], 56)),
     el('div', { className: 'out' },
-      el('p', { textContent: n ? `You have written ${n} of ${all.length} labels. They are stored in this browser only, so copy them somewhere safe.` : `None of the ${all.length} photos has a label in your own words yet. Open one and write what it leaves out.` }),
+      el('p', { textContent: n ? `You have written ${n} of ${all.length} labels. They are stored in this browser only, so copy them somewhere safe.` : `None of the ${all.length} photos and videos has a label in your own words yet. Open one and write what it leaves out.` }),
       save, el('button', { textContent: 'Back to the entrance', onclick: () => go(0) })));
 }
 hangLast();
@@ -208,12 +232,22 @@ $('#plan-open').onclick = () => {
   locate();
   [...$('#plan-list').children].forEach((li, i) => i === here ? li.firstChild.setAttribute('aria-current', 'true') : li.firstChild.removeAttribute('aria-current'));
   plan.showModal();
+  refreshClips();
 };
+
+const clipSwitch = $('#clips');
+function labelClips() {
+  clipSwitch.textContent = clipsOn ? 'Videos on the walls: playing' : 'Videos on the walls: still';
+  clipSwitch.setAttribute('aria-pressed', clipsOn);
+}
+clipSwitch.onclick = () => { clipsOn = !clipsOn; store.write({ clips: clipsOn }); labelClips(); };
+labelClips();
 
 // Photo view
 const view = $('#view');
 const viewImg = el('img');
-$('.view-photo').append(viewImg);
+const viewClip = el('video', { controls: true, muted: true, loop: true, playsInline: true, hidden: true });
+$('.view-photo').append(viewImg, viewClip);
 let open = null;
 function openView(p) {
   open = p;
@@ -221,12 +255,21 @@ function openView(p) {
   if (srcs[p.id]) viewImg.src = srcs[p.id];
   else { viewImg.removeAttribute('src'); load(p.room.id); }
   viewImg.alt = p.t;
+  viewImg.hidden = !!p.video;
+  viewClip.hidden = !p.video;
+  if (p.video) {
+    viewClip.poster = viewImg.src;
+    viewClip.src = p.video;
+    viewClip.setAttribute('aria-label', p.t);
+    if (!calm.matches) viewClip.play().catch(() => {});
+  } else { viewClip.pause(); viewClip.removeAttribute('src'); viewClip.load(); }
   $('#view-title').textContent = p.t;
   $('#view-meta').textContent = `${when(p.d)}, ${p.d.slice(11)}. ${p.room.title}.`;
   $('#note').value = notes[p.id] || '';
   $('#saved').textContent = '';
   setHang();
   if (!view.open) view.showModal();
+  refreshClips();
 }
 function setHang() {
   const on = open.id === lastId;
@@ -250,16 +293,18 @@ $('#note').oninput = e => {
   document.querySelectorAll(`.work[data-id="${open.id}"]`).forEach(b => tag(b, open));
 };
 view.addEventListener('keydown', e => {
-  if (e.target.matches('textarea')) return;
+  if (e.target.matches('textarea, video')) return;
   if (e.key === 'ArrowRight') turn(1);
   if (e.key === 'ArrowLeft') turn(-1);
 });
 view.addEventListener('close', () => {
+  viewClip.pause();
   const r = rooms.findIndex(x => x.id === open.room.id);
   if (r !== here && here !== rooms.length - 1) go(r);
 });
 document.querySelectorAll('dialog').forEach(d => {
   $('.close', d).onclick = () => d.close();
+  d.addEventListener('close', refreshClips);
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 });
 
