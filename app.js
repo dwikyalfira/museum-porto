@@ -227,15 +227,17 @@ $('#enter').onclick = () => go(1, true);
 $('#prev').onclick = () => go(here - 1);
 $('#next').onclick = () => go(here + 1);
 
-// Auto walk: a steady pace to the last room. It waits while someone scrolls, touches or opens something.
+// Auto walk: a steady pace to the last room. It stands still while the screen is held and goes on when let go.
+// After scrolling or opening something it waits a moment first.
 const auto = $('#auto');
-let autoOn = false, touching = false, waitUntil = 0, lock = null;
+let autoOn = false, held = false, heldSince = 0, waitUntil = 0, lock = null;
 const wait = ms => { waitUntil = Math.max(waitUntil, performance.now() + ms); };
 function setAuto(on) {
   if (on === autoOn) return;
   autoOn = on;
   auto.textContent = on ? 'Auto walk: on' : 'Auto walk: off';
   auto.setAttribute('aria-pressed', on);
+  walk.classList.toggle('auto', on);
   keepAwake();
   if (!on) return;
   if (walk.scrollLeft >= walk.scrollWidth - walk.clientWidth - 2) go(0);
@@ -246,7 +248,9 @@ function setAuto(on) {
     const dt = Math.min(250, Math.max(0, now - before));
     before = now;
     if ($('dialog[open]')) wait(1200);
-    else if (touching || target !== null || Math.abs(walk.scrollLeft - at) > 2) wait(2500);
+    else if (target !== null) wait(2500);
+    else if (held) wait(100);
+    else if (Math.abs(walk.scrollLeft - at) > 2) wait(250); // still coasting after a swipe
     if (now < waitUntil) at = walk.scrollLeft;
     else {
       at += Math.max(55, innerWidth * .1) * dt / 1000;
@@ -258,9 +262,21 @@ function setAuto(on) {
   });
 }
 auto.onclick = () => setAuto(!autoOn);
-['wheel', 'pointerdown', 'input'].forEach(t => walk.addEventListener(t, () => wait(2500), { passive: true }));
-walk.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-['touchend', 'touchcancel'].forEach(t => walk.addEventListener(t, e => { touching = e.touches.length > 0; }, { passive: true }));
+['wheel', 'input'].forEach(t => walk.addEventListener(t, () => wait(2500), { passive: true }));
+function hold(on) {
+  if (on && !held) heldSince = performance.now();
+  held = on;
+}
+// Touch events for fingers, because pointer events end as soon as a swipe starts to scroll
+walk.addEventListener('touchstart', () => hold(true), { passive: true });
+['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => hold(e.touches.length > 0), { passive: true }));
+walk.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) hold(true); });
+['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, e => { if (e.pointerType !== 'touch') hold(false); }));
+// Holding a photo to stop is not a wish to open it, nor to get the browser's image menu
+walk.addEventListener('click', e => {
+  if (autoOn && e.detail && performance.now() - heldSince > 400) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+walk.addEventListener('contextmenu', e => { if (autoOn && held) e.preventDefault(); });
 addEventListener('keydown', e => { if (e.key === 'Tab') wait(8000); }); // time to reach a photo by keyboard
 // A phone would otherwise dim its screen halfway through a room
 async function keepAwake() {

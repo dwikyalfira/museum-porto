@@ -158,6 +158,7 @@ img[data-photo] { color: #f3f0e8; font: 500 .95rem/1.3 var(--sign); }
 
 /* Music and auto walk switches: on the floor, or in the top corners on narrow screens where the bar fills the floor */
 #music, #auto { position: fixed; right: 24px; bottom: max(calc(2.6 * var(--vh)), env(safe-area-inset-bottom)); min-height: 48px; min-width: 7.4rem; background: #2b2219; border-color: #2b2219; color: var(--paper); }
+#walk.auto { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #auto { right: auto; left: 24px; min-width: 9rem; }
 #music:hover, #auto:hover { background: #17120d; }
 @media (max-width: 860px) {
