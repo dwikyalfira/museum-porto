@@ -246,7 +246,15 @@ labelClips();
 // Photo view
 const view = $('#view');
 const viewImg = el('img');
-const viewClip = el('video', { controls: true, muted: true, loop: true, playsInline: true, hidden: true });
+const viewClip = el('video', { controls: true, playsInline: true, hidden: true });
+// Opened videos play once with their own sound, and the music steps aside until they stop.
+let hushed = false;
+let onHush = () => {};
+function hush() {
+  const now = view.open && !viewClip.hidden && !viewClip.paused && !viewClip.ended && !viewClip.muted && viewClip.volume > 0;
+  if (now !== hushed) { hushed = now; onHush(); }
+}
+['playing', 'play', 'pause', 'ended', 'volumechange', 'emptied'].forEach(t => viewClip.addEventListener(t, hush));
 $('.view-photo').append(viewImg, viewClip);
 let open = null;
 function openView(p) {
@@ -261,7 +269,8 @@ function openView(p) {
     viewClip.poster = viewImg.src;
     viewClip.src = p.video;
     viewClip.setAttribute('aria-label', p.t);
-    if (!calm.matches) viewClip.play().catch(() => {});
+    if (!view.open) view.showModal(); // the music only steps aside for an open view
+    if (!calm.matches) viewClip.play().catch(() => {}); // if refused, the play button is there
   } else { viewClip.pause(); viewClip.removeAttribute('src'); viewClip.load(); }
   $('#view-title').textContent = p.t;
   $('#view-meta').textContent = `${when(p.d)}, ${p.d.slice(11)}. ${p.room.title}.`;
@@ -299,6 +308,7 @@ view.addEventListener('keydown', e => {
 });
 view.addEventListener('close', () => {
   viewClip.pause();
+  hush();
   const r = rooms.findIndex(x => x.id === open.room.id);
   if (r !== here && here !== rooms.length - 1) go(r);
 });
@@ -339,9 +349,10 @@ locate();
   song.volume = 0;
   function fadeTo(level, done) {
     clearInterval(fade);
+    let steps = 0; // iPhones ignore volume changes, so the fade also ends by count
     fade = setInterval(() => {
       const d = level - song.volume;
-      if (Math.abs(d) <= 0.02) { song.volume = level; clearInterval(fade); if (done) done(); }
+      if (Math.abs(d) <= 0.02 || ++steps > 20) { song.volume = level; clearInterval(fade); if (done) done(); }
       else song.volume += Math.sign(d) * 0.02;
     }, 60);
   }
@@ -350,10 +361,14 @@ locate();
     button.setAttribute('aria-pressed', on);
   }
   async function start() {
-    try { await song.play(); label(true); fadeTo(LOUD); return true; }
+    try { await song.play(); label(true); if (hushed) onHush(); else fadeTo(LOUD); return true; }
     catch { label(false); return false; }
   }
   function stop() { label(false); fadeTo(0, () => song.pause()); }
+  onHush = () => {
+    if (hushed) fadeTo(0, () => song.pause());
+    else if (button.getAttribute('aria-pressed') === 'true' && !document.hidden) start();
+  };
   button.onclick = () => {
     wanted = button.getAttribute('aria-pressed') !== 'true';
     store.write({ music: wanted });
@@ -366,7 +381,7 @@ locate();
   const off = () => ['click', 'keydown'].forEach(t => removeEventListener(t, first, true));
   ['click', 'keydown'].forEach(t => addEventListener(t, first, true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { clearInterval(fade); song.pause(); }
+    if (document.hidden) { viewClip.pause(); clearInterval(fade); song.pause(); }
     else if (button.getAttribute('aria-pressed') === 'true') start();
   });
   song.addEventListener('error', () => { button.textContent = 'Music unavailable'; button.disabled = true; });
