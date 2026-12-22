@@ -97,6 +97,7 @@ function hangWall(wall, photos) {
   }
 }
 const small = p => el('button', { onclick: () => openView(p) }, photo(p), el('span', { textContent: p.t }));
+let nextBridge = () => {}; // auto walk turns the bridge through time as it passes
 const hangers = {
   wall: hangWall,
   bridge(wall, photos) {
@@ -113,6 +114,10 @@ const hangers = {
     const stage = el('button', { className: 'stage', onclick: () => openView(photos[at]) }, ...imgs);
     const range = el('input', { type: 'range', min: 0, max: photos.length - 1, value: 0, ariaLabel: 'Move through time', oninput: e => show(+e.target.value) });
     show(0);
+    nextBridge = () => {
+      const { left, right } = stage.getBoundingClientRect(), mid = (left + right) / 2;
+      if (mid > 0 && mid < innerWidth) { range.value = (at + 1) % photos.length; show(+range.value); }
+    };
     wall.append(el('div', { className: 'bridge' }, stage, range, cap));
   },
   shelves: (wall, photos) => wall.append(el('div', { className: 'shelves' }, ...photos.map(small))),
@@ -211,7 +216,8 @@ function locate() {
     if (r.id === 'last') load(byId[lastId].room.id);
     else if (r.id !== 'entrance') load(r.id);
   });
-  $('#here').textContent = rooms[here].dataset.title;
+  // Only when it changes: this runs on every scroll, and new text costs a layout
+  if ($('#here').textContent !== rooms[here].dataset.title) $('#here').textContent = rooms[here].dataset.title;
   $('#prev').disabled = here === 0;
   $('#next').disabled = here === rooms.length - 1;
 }
@@ -220,6 +226,52 @@ addEventListener('resize', locate);
 $('#enter').onclick = () => go(1, true);
 $('#prev').onclick = () => go(here - 1);
 $('#next').onclick = () => go(here + 1);
+
+// Auto walk: a steady pace to the last room. It waits while someone scrolls, touches or opens something.
+const auto = $('#auto');
+let autoOn = false, touching = false, waitUntil = 0, lock = null;
+const wait = ms => { waitUntil = Math.max(waitUntil, performance.now() + ms); };
+function setAuto(on) {
+  if (on === autoOn) return;
+  autoOn = on;
+  auto.textContent = on ? 'Auto walk: on' : 'Auto walk: off';
+  auto.setAttribute('aria-pressed', on);
+  keepAwake();
+  if (!on) return;
+  if (walk.scrollLeft >= walk.scrollWidth - walk.clientWidth - 2) go(0);
+  let at = walk.scrollLeft, before = performance.now(), turned = before;
+  waitUntil = 0;
+  requestAnimationFrame(function pace(now) {
+    if (!autoOn) return;
+    const dt = Math.min(250, Math.max(0, now - before));
+    before = now;
+    if ($('dialog[open]')) wait(1200);
+    else if (touching || target !== null || Math.abs(walk.scrollLeft - at) > 2) wait(2500);
+    if (now < waitUntil) at = walk.scrollLeft;
+    else {
+      at += Math.max(55, innerWidth * .1) * dt / 1000;
+      walk.scrollLeft = at;
+      if (now - turned > 1300) { turned = now; nextBridge(); }
+      if (at >= walk.scrollWidth - walk.clientWidth) { setAuto(false); return; }
+    }
+    requestAnimationFrame(pace);
+  });
+}
+auto.onclick = () => setAuto(!autoOn);
+['wheel', 'pointerdown', 'input'].forEach(t => walk.addEventListener(t, () => wait(2500), { passive: true }));
+walk.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+['touchend', 'touchcancel'].forEach(t => walk.addEventListener(t, e => { touching = e.touches.length > 0; }, { passive: true }));
+addEventListener('keydown', e => { if (e.key === 'Tab') wait(8000); }); // time to reach a photo by keyboard
+// A phone would otherwise dim its screen halfway through a room
+async function keepAwake() {
+  try {
+    if (autoOn && !document.hidden) {
+      const l = await navigator.wakeLock.request('screen');
+      if (autoOn) { lock?.release(); lock = l; } else l.release();
+    } else { lock?.release(); lock = null; }
+  } catch {} // not offered by every browser
+}
+document.addEventListener('visibilitychange', keepAwake);
 
 // Floor plan
 const plan = $('#plan');

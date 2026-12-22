@@ -7,7 +7,7 @@
 <title>Museum of 150 Days in Porto</title>
 <meta name="claude:search" content="A walk-through photo museum of an exchange semester in Porto, Portugal. Visitors scroll sideways through painted rooms of framed photos, open a photo to see it large, and drag a slider to watch one bridge change over five months. Also: travel photo gallery, virtual exhibition.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=0938bb7178">
+<link rel="stylesheet" href="style.css?v=3d5194d18d">
 </head>
 <body>
 <main id="walk" tabindex="0" aria-label="Museum. Scroll sideways to walk.">
@@ -17,7 +17,7 @@
         <h1>Museum of 150&nbsp;Days in&nbsp;Porto</h1>
         <p>An exchange semester, 18 September 2024 to 15 February 2025. 319 photographs, chosen from 9,227, and 31 short videos.</p>
         <button class="enter" id="enter">Walk in</button>
-        <p class="how">Scroll, swipe or use the arrow keys. Open a photo to see it large, or a video to hear it.</p>
+        <p class="how">Scroll, swipe or use the arrow keys, or turn on Auto walk. Open a photo to see it large, or a video to hear it.</p>
       </div>
       <figure class="poster">
         <img src="photos/poster.jpg" width="1800" height="1800" fetchpriority="high" alt="People sitting on a hill watching the sun set over the Douro river">
@@ -30,6 +30,8 @@
 
 <audio id="song" src="music/amberlight-slowed.mp3" preload="none" loop></audio>
 <button id="music" aria-pressed="false">Music: off</button>
+
+<button id="auto" aria-pressed="false">Auto walk: off</button>
 
 <div class="bar">
   <button id="prev" aria-label="Previous room">Back</button>
@@ -58,6 +60,6 @@
 </dialog>
 
 <script src="data.js?v=5b40e4ee5d"></script>
-<script src="app.js?v=28a37f6ca8"></script>
+<script src="app.js?v=b6963a13a5"></script>
 </body>
 </html>
