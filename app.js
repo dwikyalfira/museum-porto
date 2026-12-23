@@ -149,7 +149,7 @@ function hangLast() {
   const save = el('button', { textContent: 'Copy my labels', onclick: copyLabels, disabled: !n });
   lastWall.replaceChildren(
     el('div', { className: 'intro' }, el('h2', { textContent: 'The last photo' }),
-      el('p', { className: 'text', textContent: 'One picture for the whole semester. Open any photo or video in the museum and choose “Hang this in the last room” to replace it.' })),
+      el('p', { className: 'text', textContent: 'One picture for the whole semester. Open any photo or video in the galleries and choose “Hang this in the last room” to replace it.' })),
     el('div', { className: 'hang' }, work(byId[lastId], 56)),
     el('div', { className: 'out' },
       el('p', { textContent: n ? `You have written ${n} of ${all.length} labels. They are stored in this browser only, so copy them somewhere safe.` : `None of the ${all.length} photos and videos has a label in your own words yet. Open one and write what it leaves out.` }),

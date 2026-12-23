@@ -1,6 +1,6 @@
-# Museum of 150 Days in Porto
+# Abroad Galleries
 
-A walk-through photo museum of an exchange semester in Porto, September 2024 to February 2025. Plain HTML, CSS and JavaScript, with no build step.
+A walk-through photo gallery of an exchange semester in Porto, September 2024 to February 2025. Plain HTML, CSS and JavaScript, with no build step.
 
 To run it locally: `python -m http.server`, then open http://localhost:8000.
 
