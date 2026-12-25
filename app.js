@@ -170,6 +170,7 @@ let target = null;
 function go(i, focus) {
   i = Math.max(0, Math.min(rooms.length - 1, i));
   target = null;
+  wait(2500); // time to arrive and read before Auto walk goes on
   // Own glide for the next room, the same one the wheel and arrow keys use
   if (calm.matches || Math.abs(i - here) > 1) walk.scrollLeft = rooms[i].offsetLeft;
   else step(rooms[i].offsetLeft - walk.scrollLeft);
@@ -228,8 +229,8 @@ $('#prev').onclick = () => go(here - 1);
 $('#next').onclick = () => go(here + 1);
 
 // Auto walk: a steady pace to the last room. It stands still while the screen is held or the mouse
-// is on a picture, and goes on when let go.
-// After scrolling or opening something it waits a moment first.
+// is on a picture, and goes on when let go. After a swipe it takes over as soon as the swipe slows to its own pace.
+// After opening something or going to a room it waits a moment first.
 const auto = $('#auto');
 let autoOn = false, held = false, heldSince = 0, over = false, waitUntil = 0, lock = null;
 const wait = ms => { waitUntil = Math.max(waitUntil, performance.now() + ms); };
@@ -242,29 +243,38 @@ function setAuto(on) {
   keepAwake();
   if (!on) return;
   if (walk.scrollLeft >= walk.scrollWidth - walk.clientWidth - 2) go(0);
-  let at = walk.scrollLeft, before = performance.now(), turned = before;
+  const pace = () => Math.max(55, innerWidth * .1); // pixels a second
+  let at = walk.scrollLeft, before = performance.now(), turned = before, speed = pace();
   waitUntil = 0;
-  requestAnimationFrame(function pace(now) {
+  requestAnimationFrame(function stroll(now) {
     if (!autoOn) return;
     const dt = Math.min(250, Math.max(0, now - before));
     before = now;
+    const moved = walk.scrollLeft - at; // by someone else since the last frame
     if ($('dialog[open]')) wait(1200);
-    else if (target !== null) wait(2500);
+    else if (target !== null) wait(60);
     else if (held) wait(100);
     else if (over && (over = onPicture(document.elementFromPoint(mouse.x, mouse.y)))) wait(250); // long enough to cross to the next frame
-    else if (Math.abs(walk.scrollLeft - at) > 2) wait(250); // still coasting after a swipe
-    if (now < waitUntil) at = walk.scrollLeft;
-    else {
-      at += Math.max(55, innerWidth * .1) * dt / 1000;
+    else if (Math.abs(moved) > Math.max(2, pace() * 1.3 * dt / 1000)) wait(80); // still coasting after a swipe
+    if (now < waitUntil) {
+      at = walk.scrollLeft;
+      const coasting = !held && !over && dt ? Math.max(-1500, Math.min(1500, moved / dt * 1000)) : 0;
+      speed = (speed + coasting) / 2;
+      if (Math.abs(speed) < pace()) speed = pace();
+    } else {
+      speed = pace() + (speed - pace()) * Math.exp(-dt / 300); // from the speed of the swipe down to a walk
+      at += speed * dt / 1000;
       walk.scrollLeft = at;
       if (now - turned > 1300) { turned = now; nextBridge(); }
       if (at >= walk.scrollWidth - walk.clientWidth) { setAuto(false); return; }
     }
-    requestAnimationFrame(pace);
+    requestAnimationFrame(stroll);
   });
 }
 auto.onclick = () => setAuto(!autoOn);
-['wheel', 'input'].forEach(t => walk.addEventListener(t, () => wait(2500), { passive: true }));
+walk.addEventListener('input', () => wait(2500));
+// Scrolling on is leaving the picture, even if the mouse ends up on the next one
+walk.addEventListener('wheel', () => { over = false; wait(80); }, { passive: true });
 function hold(on) {
   if (on && !held) heldSince = performance.now();
   held = on;
