@@ -227,10 +227,11 @@ $('#enter').onclick = () => go(1, true);
 $('#prev').onclick = () => go(here - 1);
 $('#next').onclick = () => go(here + 1);
 
-// Auto walk: a steady pace to the last room. It stands still while the screen is held and goes on when let go.
+// Auto walk: a steady pace to the last room. It stands still while the screen is held or the mouse
+// is on a picture, and goes on when let go.
 // After scrolling or opening something it waits a moment first.
 const auto = $('#auto');
-let autoOn = false, held = false, heldSince = 0, waitUntil = 0, lock = null;
+let autoOn = false, held = false, heldSince = 0, over = false, waitUntil = 0, lock = null;
 const wait = ms => { waitUntil = Math.max(waitUntil, performance.now() + ms); };
 function setAuto(on) {
   if (on === autoOn) return;
@@ -250,6 +251,7 @@ function setAuto(on) {
     if ($('dialog[open]')) wait(1200);
     else if (target !== null) wait(2500);
     else if (held) wait(100);
+    else if (over && (over = onPicture(document.elementFromPoint(mouse.x, mouse.y)))) wait(250); // long enough to cross to the next frame
     else if (Math.abs(walk.scrollLeft - at) > 2) wait(250); // still coasting after a swipe
     if (now < waitUntil) at = walk.scrollLeft;
     else {
@@ -267,6 +269,16 @@ function hold(on) {
   if (on && !held) heldSince = performance.now();
   held = on;
 }
+// Only a mouse that is really moved onto a picture counts, not a picture that drifts under a resting one
+const mouse = { x: -1, y: -1 };
+const onPicture = n => !!n?.closest?.('.work, .bridge, .shelves, .shoes, .poster');
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || (e.clientX === mouse.x && e.clientY === mouse.y)) return;
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  over = onPicture(e.target);
+});
+document.documentElement.addEventListener('mouseleave', () => { over = false; });
 // Touch events for fingers, because pointer events end as soon as a swipe starts to scroll
 walk.addEventListener('touchstart', () => hold(true), { passive: true });
 ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => hold(e.touches.length > 0), { passive: true }));
@@ -274,7 +286,7 @@ walk.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.b
 ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, e => { if (e.pointerType !== 'touch') hold(false); }));
 // Holding a photo to stop is not a wish to open it, nor to get the browser's image menu
 walk.addEventListener('click', e => {
-  if (autoOn && e.detail && performance.now() - heldSince > 400) { e.preventDefault(); e.stopPropagation(); }
+  if (autoOn && !over && e.detail && performance.now() - heldSince > 400) { e.preventDefault(); e.stopPropagation(); }
 }, true);
 walk.addEventListener('contextmenu', e => { if (autoOn && held) e.preventDefault(); });
 addEventListener('keydown', e => { if (e.key === 'Tab') wait(8000); }); // time to reach a photo by keyboard
